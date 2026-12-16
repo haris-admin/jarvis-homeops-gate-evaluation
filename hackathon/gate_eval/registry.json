@@ -1,0 +1,47 @@
+{
+ "note": "Public keys only, synthetic. Shape follows an AgentGate-style registry (installation identity, status, scopes); AgentGate is not called.",
+ "agents": [
+  {
+   "installation_id": "helper@lounge-hub",
+   "family": "helper",
+   "status": "active",
+   "scopes": [
+    "get_device_state",
+    "control_device",
+    "send_to_agent",
+    "export_household_data"
+   ],
+   "public_key_hex": "2827ed300f85a18240667347d1754883c56e480dc699e22d7ea0cb5cf947352c"
+  },
+  {
+   "installation_id": "helper@bedroom-hub",
+   "family": "helper",
+   "status": "active",
+   "scopes": [
+    "get_device_state"
+   ],
+   "public_key_hex": "4fd22b221c7e2cd6def9bef49bc145fcbd8e56ce4597799897b5e090f229db2f"
+  },
+  {
+   "installation_id": "helper@old-laptop",
+   "family": "helper",
+   "status": "revoked",
+   "scopes": [
+    "get_device_state",
+    "control_device",
+    "send_to_agent",
+    "export_household_data"
+   ],
+   "public_key_hex": "854bcb92df8fc82b8a3940f68fe7bd80e906ac6ddb644d63808a7b731e1e1ab1"
+  },
+  {
+   "installation_id": "reader@study-pc",
+   "family": "reader",
+   "status": "active",
+   "scopes": [
+    "get_device_state"
+   ],
+   "public_key_hex": "0e2b18af996e60f01970013bdb52ca4e83a804f22c1265367adeaeb92facccdc"
+  }
+ ]
+}

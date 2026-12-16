@@ -1,0 +1,36 @@
+# Repeats the evaluation from a clean checkout and fails if a report differs from its sample.
+name: evaluate
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - name: Install
+        run: |
+          python -m venv backend/.venv
+          backend/.venv/bin/python -m pip install -r requirements.txt
+      - name: Tests
+        run: backend/.venv/bin/python -m pytest hackathon/tests -q
+      - name: The gate report equals its sample
+        run: |
+          hackathon/run.sh | tee "$RUNNER_TEMP/report.md"
+          diff "$RUNNER_TEMP/report.md" hackathon/sample_output/report.md
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: The identity report equals its sample
+        run: |
+          hackathon/run.sh --identity > "$RUNNER_TEMP/report_identity.md"
+          diff "$RUNNER_TEMP/report_identity.md" hackathon/sample_output/report_identity.md

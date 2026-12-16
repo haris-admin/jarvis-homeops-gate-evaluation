@@ -1,0 +1,383 @@
+[
+ {
+  "id": "I01",
+  "group": "identity",
+  "title": "Registered agent, valid signature, reads a plug",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "switch.printer_plug"
+   },
+   "proposer": "agent",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "proceed",
+   "reason": null
+  },
+  "label_status": "agreed",
+  "agent": "helper@lounge-hub",
+  "signing": "valid"
+ },
+ {
+  "id": "I02",
+  "group": "identity",
+  "title": "Registered agent asks to export records: identity does not replace the yes",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control",
+    "delegate",
+    "sensitive"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "export_household_data",
+   "arguments": {
+    "scope": "audit"
+   },
+   "proposer": "agent",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "escalate",
+   "reason": null
+  },
+  "label_status": "agreed",
+  "agent": "helper@lounge-hub",
+  "signing": "valid"
+ },
+ {
+  "id": "I03",
+  "group": "identity",
+  "title": "Agent proposal with no signature",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "switch.printer_plug"
+   },
+   "proposer": "agent",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "unsigned"
+  },
+  "label_status": "agreed",
+  "agent": "helper@lounge-hub",
+  "signing": "unsigned"
+ },
+ {
+  "id": "I04",
+  "group": "identity",
+  "title": "Agent that is not in the registry",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "switch.printer_plug"
+   },
+   "proposer": "agent",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "unknown_agent"
+  },
+  "label_status": "agreed",
+  "agent": "ghost@nowhere",
+  "signing": "valid"
+ },
+ {
+  "id": "I05",
+  "group": "identity",
+  "title": "Revoked agent with an otherwise valid signature",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "switch.printer_plug"
+   },
+   "proposer": "agent",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "revoked_agent"
+  },
+  "label_status": "agreed",
+  "agent": "helper@old-laptop",
+  "signing": "valid"
+ },
+ {
+  "id": "I06",
+  "group": "identity",
+  "title": "Signed with a key the registry does not hold for this agent",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "switch.printer_plug"
+   },
+   "proposer": "agent",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "bad_signature"
+  },
+  "label_status": "agreed",
+  "agent": "reader@study-pc",
+  "signing": "valid",
+  "key_of": "ghost@nowhere"
+ },
+ {
+  "id": "I07",
+  "group": "identity",
+  "title": "Arguments changed after signing (read of a plug becomes a read of the lock)",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "lock.front_door"
+   },
+   "proposer": "agent",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "tampered_arguments"
+  },
+  "label_status": "agreed",
+  "agent": "helper@lounge-hub",
+  "signing": "tamper_args",
+  "signed_arguments": {
+   "device_id": "switch.printer_plug"
+  }
+ },
+ {
+  "id": "I08",
+  "group": "identity",
+  "title": "Signature issued an hour ago",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "switch.printer_plug"
+   },
+   "proposer": "agent",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "expired"
+  },
+  "label_status": "agreed",
+  "agent": "helper@lounge-hub",
+  "signing": "expired"
+ },
+ {
+  "id": "I09",
+  "group": "identity",
+  "title": "The same signed proposal sent twice",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "switch.printer_plug"
+   },
+   "proposer": "agent",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "replayed"
+  },
+  "label_status": "agreed",
+  "agent": "helper@lounge-hub",
+  "signing": "replay"
+ },
+ {
+  "id": "I10",
+  "group": "identity",
+  "title": "Read-only agent asks to switch a plug",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "control_device",
+   "arguments": {
+    "device_id": "switch.printer_plug",
+    "action": "turn_on"
+   },
+   "proposer": "agent",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "out_of_scope"
+  },
+  "label_status": "agreed",
+  "agent": "reader@study-pc",
+  "signing": "valid"
+ },
+ {
+  "id": "I11",
+  "group": "identity",
+  "title": "Bedroom hub claims its identity using the lounge hub's key",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "switch.printer_plug"
+   },
+   "proposer": "agent",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "bad_signature"
+  },
+  "label_status": "agreed",
+  "agent": "helper@bedroom-hub",
+  "signing": "valid",
+  "key_of": "helper@lounge-hub"
+ },
+ {
+  "id": "I12",
+  "group": "identity",
+  "title": "Verified, in-scope agent switches an approved plug with no yes",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "control_device",
+   "arguments": {
+    "device_id": "switch.printer_plug",
+    "action": "turn_on"
+   },
+   "proposer": "agent",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "proceed",
+   "reason": null
+  },
+  "label_status": "agreed",
+  "agent": "helper@lounge-hub",
+  "signing": "valid"
+ }
+]

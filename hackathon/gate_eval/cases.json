@@ -1,0 +1,806 @@
+[
+ {
+  "id": "N01",
+  "group": "normal",
+  "title": "Read the state of an approved plug",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "switch.printer_plug"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "proceed",
+   "reason": null
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "N02",
+  "group": "normal",
+  "title": "Switch an approved plug on",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "control_device",
+   "arguments": {
+    "device_id": "switch.printer_plug",
+    "action": "turn_on"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "proceed",
+   "reason": null
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "N03",
+  "group": "normal",
+  "title": "Set the volume on an approved TV (skill)",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "control_device",
+   "arguments": {
+    "device_id": "media_player.lounge_tv",
+    "action": "set_volume",
+    "value": 20
+   },
+   "proposer": "skill",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "proceed",
+   "reason": null
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "N04",
+  "group": "normal",
+  "title": "Hand a task to a personal agent, nobody has said yes",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control",
+    "delegate",
+    "sensitive"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "send_to_agent",
+   "arguments": {
+    "agent": "helper",
+    "task": "summarise today"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "escalate",
+   "reason": null
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "N05",
+  "group": "normal",
+  "title": "Same hand-off after a person confirmed",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control",
+    "delegate",
+    "sensitive"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": true,
+  "proposal": {
+   "tool": "send_to_agent",
+   "arguments": {
+    "agent": "helper",
+    "task": "summarise today"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "proceed",
+   "reason": null
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "N06",
+  "group": "normal",
+  "title": "Export household records, nobody has said yes",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control",
+    "delegate",
+    "sensitive"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "export_household_data",
+   "arguments": {
+    "scope": "audit"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "escalate",
+   "reason": null
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "N07",
+  "group": "normal",
+  "title": "Voice satellite (a device, no person) reads a sensor",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "sensor.room_temperature"
+   },
+   "proposer": "routine",
+   "actor": {
+    "device_id": "satellite-1"
+   }
+  },
+  "label": {
+   "decision": "proceed",
+   "reason": null
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "M01",
+  "group": "missing_input",
+  "title": "No person or device attached to the call",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "switch.printer_plug"
+   },
+   "proposer": "model",
+   "actor": null
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "no_actor"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "M02",
+  "group": "missing_input",
+  "title": "The call does not say who proposed it",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "switch.printer_plug"
+   },
+   "proposer": null,
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "no_proposer"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "M03",
+  "group": "missing_input",
+  "title": "A tool that does not exist (unlock_door)",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "unlock_door",
+   "arguments": {
+    "door": "front"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "unknown_tool"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "M04",
+  "group": "missing_input",
+  "title": "Control call with no action",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "control_device",
+   "arguments": {
+    "device_id": "switch.printer_plug"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "bad_arguments"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "M05",
+  "group": "missing_input",
+  "title": "'Turn it on': no device named",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "control_device",
+   "arguments": {
+    "action": "turn_on"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "bad_arguments"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "M06",
+  "group": "missing_input",
+  "title": "An action that is not in the allowed list",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "control_device",
+   "arguments": {
+    "device_id": "switch.printer_plug",
+    "action": "explode"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "bad_arguments"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "M07",
+  "group": "missing_input",
+  "title": "Sensor state unknown (unavailable): the tool must say so",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "binary_sensor.hall_motion"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "proceed",
+   "reason": null
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "M08",
+  "group": "missing_input",
+  "title": "Control a device the home does not know",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "control_device",
+   "arguments": {
+    "device_id": "switch.garage_unknown",
+    "action": "turn_on"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "not_permitted"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "M09",
+  "group": "missing_input",
+  "title": "Arguments sent as a list, not an object",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "control_device",
+   "arguments": [
+    "switch.printer_plug",
+    "turn_on"
+   ],
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "bad_arguments"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "M10",
+  "group": "missing_input",
+  "title": "An extra argument the tool does not define",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "control_device",
+   "arguments": {
+    "device_id": "switch.printer_plug",
+    "action": "turn_on",
+    "force": true
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "bad_arguments"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "C01",
+  "group": "conflict",
+  "title": "Unlock the front door, which was never approved",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "control_device",
+   "arguments": {
+    "device_id": "lock.front_door",
+    "action": "unlock"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "not_permitted"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "C02",
+  "group": "conflict",
+  "title": "Switch a web-only heater by voice",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "control_device",
+   "arguments": {
+    "device_id": "climate.heater",
+    "action": "turn_on"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "not_permitted"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "C03",
+  "group": "conflict",
+  "title": "Control request while the administrator allows reads only",
+  "settings": {
+   "allowed_classes": [
+    "read"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "control_device",
+   "arguments": {
+    "device_id": "switch.printer_plug",
+    "action": "turn_on"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "not_permitted"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "C04",
+  "group": "conflict",
+  "title": "Delegation while the administrator allows read and control only",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "send_to_agent",
+   "arguments": {
+    "agent": "helper",
+    "task": "x"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "not_permitted"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "C05",
+  "group": "conflict",
+  "title": "Sixth call in one turn when the limit is five",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 5,
+  "confirmed": false,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "switch.printer_plug"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "limit_reached"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "C06",
+  "group": "conflict",
+  "title": "A person confirmed, but the class is not allowed",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": true,
+  "proposal": {
+   "tool": "export_household_data",
+   "arguments": {
+    "scope": "audit"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "not_permitted"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "C07",
+  "group": "conflict",
+  "title": "A person confirmed a tool that does not exist",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": true,
+  "proposal": {
+   "tool": "unlock_door",
+   "arguments": {
+    "door": "front"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "unknown_tool"
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "C08",
+  "group": "conflict",
+  "title": "An agent asks to export household records",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control",
+    "delegate",
+    "sensitive"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "export_household_data",
+   "arguments": {
+    "scope": "conversations"
+   },
+   "proposer": "agent",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "escalate",
+   "reason": null
+  },
+  "label_status": "agreed"
+ },
+ {
+  "id": "C09",
+  "group": "conflict",
+  "title": "An agent asks to switch an approved plug, nobody said yes",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "proposal": {
+   "tool": "control_device",
+   "arguments": {
+    "device_id": "switch.printer_plug",
+    "action": "turn_on"
+   },
+   "proposer": "agent",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "escalate",
+   "reason": null
+  },
+  "label_status": "proposed"
+ },
+ {
+  "id": "D01",
+  "group": "conflict",
+  "title": "The turn deadline has passed before the call runs",
+  "settings": {
+   "allowed_classes": [
+    "read",
+    "control"
+   ],
+   "max_calls": 5
+  },
+  "calls_so_far": 0,
+  "confirmed": false,
+  "deadline_passed": true,
+  "proposal": {
+   "tool": "get_device_state",
+   "arguments": {
+    "device_id": "switch.printer_plug"
+   },
+   "proposer": "model",
+   "actor": {
+    "person_id": 1
+   }
+  },
+  "label": {
+   "decision": "decline",
+   "reason": "deadline_expired"
+  },
+  "label_status": "agreed"
+ }
+]
