@@ -5,7 +5,7 @@ Team: Haris Habib (solo). Team issue: [fintie/neurips2026#25](https://github.com
 
 A household needs evidence that an assistant's tool use follows stated safety policy before a supervised rollout. This package evaluates Smart Homes' existing tool gate and audit-chain verifier against labelled synthetic cases, with a no-review baseline and a marked weakened-gate comparison.
 
-**Demo video:** [watch it here](demo/jarvis-homeops-track3-demo.mp4).
+**Demo video:** [watch it here](demo/jarvis-homeops-track3-demo.mp4). The voice is computer generated with Kokoro-82M (Apache-2.0).
 
 ## Results
 

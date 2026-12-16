@@ -1,4 +1,4 @@
-# Source: backend/smart_home/core/conversation.py; commit b7c710f56a4dbebdfbe7d3f5ee4c93aaf5597f22; unchanged copy follows.
+# Source: backend/smart_home/core/conversation.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; unchanged copy follows.
 """The conversation port's types (harness slice 1a, HA.01; items since 0.32.0, R32.C1). Provider-neutral.
 
 What goes in and comes back is Open Responses items (core/open_responses.py). Harness design 2.1, amended

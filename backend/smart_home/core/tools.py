@@ -1,4 +1,4 @@
-# Source: backend/smart_home/core/tools.py; commit b7c710f56a4dbebdfbe7d3f5ee4c93aaf5597f22; unchanged copy follows.
+# Source: backend/smart_home/core/tools.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; unchanged copy follows.
 """Harness slice 2, Part A (RW-74): the tool registry and the tool gate. Provider-neutral and product-owned.
 
 Spec: openspec/changes/004-independent-core/harness-slice-2.md, HD.A1 to HD.A9. Tools are defined in the MCP shape

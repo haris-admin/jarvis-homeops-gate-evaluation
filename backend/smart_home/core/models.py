@@ -1,4 +1,4 @@
-# Source: backend/smart_home/core/models.py; commit b7c710f56a4dbebdfbe7d3f5ee4c93aaf5597f22; unchanged copy follows.
+# Source: backend/smart_home/core/models.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; unchanged copy follows.
 """Values shared by the core and its ports."""
 
 from dataclasses import dataclass

@@ -1,4 +1,4 @@
-# Source: backend/smart_home/core/audit_chain.py; commit b7c710f56a4dbebdfbe7d3f5ee4c93aaf5597f22; unchanged copy follows.
+# Source: backend/smart_home/core/audit_chain.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; unchanged copy follows.
 """012a slice 6 (AH.02, AH.03): the audit hash chain.
 
 Each event's hash is SHA-256 over the previous event's hash and the event's content as canonical JSON. The

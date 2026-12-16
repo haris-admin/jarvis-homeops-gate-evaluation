@@ -1,4 +1,4 @@
-# Source: backend/smart_home/__init__.py; commit b7c710f56a4dbebdfbe7d3f5ee4c93aaf5597f22; unchanged copy follows.
+# Source: backend/smart_home/__init__.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; unchanged copy follows.
 """Smart Home Assistant backend."""
 
 # Set by scripts/sync_version.py; the version the server reports (011l VP.01).

@@ -1,2 +1,2 @@
-# Source: backend/smart_home/core/__init__.py; commit b7c710f56a4dbebdfbe7d3f5ee4c93aaf5597f22; unchanged copy follows.
+# Source: backend/smart_home/core/__init__.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; unchanged copy follows.
 """Product-owned core. No FastAPI or SQLAlchemy imports here."""

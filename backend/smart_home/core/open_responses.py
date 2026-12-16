@@ -1,4 +1,4 @@
-# Source: backend/smart_home/core/open_responses.py; commit b7c710f56a4dbebdfbe7d3f5ee4c93aaf5597f22; unchanged copy follows.
+# Source: backend/smart_home/core/open_responses.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; unchanged copy follows.
 """Open Responses items as the conversation port's own format (release 0.32.0, R32.C1 to R32.C4).
 
 Specification version 2026-04-24 (openresponses.org); decisions "Standards decisions for the store and the harness"
