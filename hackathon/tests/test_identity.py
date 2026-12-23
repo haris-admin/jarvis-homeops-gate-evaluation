@@ -165,7 +165,7 @@ def test_hk19_a_refused_identity_never_runs_the_tool(id_report):
 
 def test_hk20_report_is_honest_about_identity():
     text = run(["--identity"]).stdout.lower()
-    assert "do not sign" in text and "agentgate" in text and "not called" in text and "synthetic" in text
+    assert "do not sign" in text and "agent registry" in text and "not called" in text and "synthetic" in text
 
 
 def test_hk20_the_verified_control_case_is_scored_after_owner_decision(id_report):

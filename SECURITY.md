@@ -10,7 +10,7 @@ Please **do not** open a public issue. Email **[hello@kynexworks.com.au](mailto:
 - steps or a case that shows it (synthetic data only),
 - what you think the impact is.
 
-We aim to reply within 5 business days and will keep you updated until it is fixed. We are happy to credit you once a fix is out, if you'd like.
+This project is maintained on a best-effort basis, so there is no promised response time, but security reports are read first and we'll keep you updated until a fix is out. We are happy to credit you once a fix is out, if you'd like.
 
 ## Known open issue
 

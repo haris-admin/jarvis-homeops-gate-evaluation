@@ -1,4 +1,4 @@
-# Source: backend/smart_home/core/ports.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; unchanged copy follows.
+# Source: backend/smart_home/core/ports.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; code unchanged, internal planning references removed from comments.
 """Interfaces the core needs. Adapters implement them."""
 
 from collections.abc import Iterator
@@ -29,7 +29,7 @@ class TermsSource(Protocol):
     def current(self) -> Terms | None: ...
 
 
-# 014 integrations slice 1
+# Integrations
 
 
 class SecretCipher(Protocol):
@@ -53,11 +53,11 @@ class HomeAutomationGateway(Protocol):
 
 class SchemaValidator(Protocol):
     def problems(self, schema: dict, instance: object) -> list[str]:
-        """HD.A2: the names of the fields that do not fit the JSON Schema (empty when it fits). Never a value."""
+        """The names of the fields that do not fit the JSON Schema (empty when it fits). Never a value."""
         ...
 
 
-# harness slice 1a: the conversation port (harness design 2.1)
+# The conversation port
 
 
 class ConversationProvider(Protocol):
@@ -70,11 +70,11 @@ class ConversationProvider(Protocol):
         ...
 
 
-# harness slice 1b part B: the local data store (HB.B12)
+# The local data store
 
 
 class ItemStore(Protocol):
-    """Where store items live. The local-disk adapter encrypts; remote ones come later (RW-78)."""
+    """Where store items live. The local-disk adapter encrypts; remote ones come later."""
 
     def put(self, name: str, data: bytes) -> None: ...
     def get(self, name: str) -> bytes: ...
@@ -84,16 +84,16 @@ class ItemStore(Protocol):
 
     def delete(self, name: str) -> None: ...
     def list(self, prefix: str = "") -> list[str]:
-        """Names of the stored items that start with the prefix, sorted (R32.F1)."""
+        """Names of the stored items that start with the prefix, sorted."""
         ...
 
     def size(self) -> int:
-        """Bytes held, as kept (R32.F1)."""
+        """Bytes held, as kept."""
         ...
 
 
 class BackupTarget(Protocol):
-    """Where backup copies of store items go (R32.F2): a local folder first; remote targets plug in later (RW-78)."""
+    """Where backup copies of store items go: a local folder first; remote targets plug in later."""
 
     def put(self, name: str, data: bytes) -> None: ...
     def list(self) -> list[str]: ...
@@ -101,7 +101,7 @@ class BackupTarget(Protocol):
 
 
 class PackageWriter(Protocol):
-    """Builds the "Download all data" package from payload files (R32.F3): BagIt in a zip first."""
+    """Builds the "Download all data" package from payload files: BagIt in a zip first."""
 
     def add(self, name: str, data: bytes) -> None: ...
     def finish(self):
@@ -118,7 +118,7 @@ class AudioShrinker(Protocol):
     def shrink(self, data: bytes) -> bytes: ...
 
 
-# 005b DL.05a: content-free dreaming job status records
+# content-free background job status records
 
 
 class JobStatusLog(Protocol):
@@ -136,21 +136,20 @@ class JobStatusLog(Protocol):
 
 
 class SpokenQuestion(Protocol):
-    """004b amendment 10: speak a question on the device that asked and listen for its reply. The reply comes back to
-    HermesService.hear(). The real adapter is amendment 10a; until then nothing implements this outside tests."""
+    """Speak a question on the device that asked and listen for its reply."""
 
     def ask(self, device_id: str, voice_token: str, text: str) -> None: ...
 
 
 class SpeechToText(Protocol):
-    """009c TK.04: a local speech recogniser. One channel, 16-bit, 16 kHz PCM in; the words out.
+    """A local speech recogniser. One channel, 16-bit, 16 kHz PCM in; the words out.
     Any failure is an error for the caller; an adapter never falls back to another service."""
 
     async def recognise(self, pcm: bytes) -> str: ...
 
 
 class TextToSpeech(Protocol):
-    """009c TK.04, TK.10: a local voice. Text in, a WAV file out. Replaceable separately from SpeechToText."""
+    """A local voice. Text in, a WAV file out. Replaceable separately from SpeechToText."""
 
     async def speak(self, text: str) -> bytes: ...
 

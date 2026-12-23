@@ -88,7 +88,7 @@ The first adds an optional signed-identity layer and should equal the [identity 
 
 ## What existed before, and what was built during the event
 
-The gate and the audit verifier predate the event. They are copied here unchanged from a private product, and [NOTICE.md](NOTICE.md) gives the source commit. The evaluation harness, cases, reports, identity demonstration, tests, documents and demo were built during the event, with an AI coding assistant. The permit fix described above was also made to the gate during the event.
+The gate and the audit verifier predate the event. They are copied here from a private product with their code unchanged (only internal planning notes were removed from comments), and [NOTICE.md](NOTICE.md) gives the source commit. The evaluation harness, cases, reports, identity demonstration, tests, documents and demo were built during the event, with an AI coding assistant. The permit fix described above was also made to the gate during the event.
 
 ## Limits
 
@@ -106,6 +106,8 @@ Contributions are welcome: new labelled cases, policy ideas, bug reports and fix
 - **Need help setting it up, or want the gate in your own product?** KynexWorks offers setup help and consulting. See [SUPPORT.md](SUPPORT.md) or email [hello@kynexworks.com.au](mailto:hello@kynexworks.com.au).
 - **Want the full Smart Homes product?** Register at [kynexworks.com.au/smart-homes](https://kynexworks.com.au/smart-homes/).
 - **Like the project?** Star the repo and share it. It helps more than you'd think.
+
+**Maintenance:** this project is maintained by Haris Habib at KynexWorks on a best-effort basis. There are no promised response times for issues, pull requests or questions.
 
 Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 

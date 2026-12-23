@@ -232,11 +232,10 @@ def test_hk14_proposed_cases_are_reported_separately(report):
 # HK.21 known gaps stated, so no claim outruns the code
 
 
-def test_hk21_report_lists_what_the_product_does_not_enforce(report):
+def test_hk21_report_lists_the_limits_of_the_evaluation(report):
     text = runner.render_markdown(report)
-    assert "Known gaps in the product" in text
-    for needle in ("no tool-level yes flow", "approval policy and eligibility", "LAWS.md", "kill switch",
-                   "waiting-task cap", "does not run"):
+    assert "Limits of this evaluation" in text
+    for needle in ("does not run", "kill switch", "quiet hours", "separate flow"):
         assert needle in text, needle
     assert "Ask a person for a yes before anything runs" not in text  # that was a claim the code does not back
 

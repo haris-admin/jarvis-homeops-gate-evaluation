@@ -10,7 +10,7 @@ Thanks for helping make home agents safer. This repository is the open gate and 
 
 ## Ground rules
 
-- The product modules in `backend/smart_home/` are copied unchanged from the private Smart Homes source (see [NOTICE.md](NOTICE.md)). Propose changes to them in an issue first, so they can be made upstream.
+- The product modules in `backend/smart_home/` are copied from the private Smart Homes source (see [NOTICE.md](NOTICE.md)). Propose changes to them in an issue first, so they can be made upstream.
 - No real credentials, device IDs, home addresses, IP addresses or voice recordings in code, cases, issues or pull requests. Use synthetic values.
 - Keep runs offline and deterministic. The sample reports must stay byte-identical.
 

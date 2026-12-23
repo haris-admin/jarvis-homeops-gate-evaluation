@@ -10,7 +10,7 @@ An offline evaluation of the Smart Homes tool gate. Scripted proposals go throug
 
 | Path | What it holds | May you edit it? |
 |---|---|---|
-| `backend/smart_home/` | Product modules (gate in `core/tools.py`, audit chain in `core/audit_chain.py`), copied unchanged from the private product. See `NOTICE.md`. | No. Propose changes in an issue. |
+| `backend/smart_home/` | Product modules (gate in `core/tools.py`, audit chain in `core/audit_chain.py`), copied from the private product (code unchanged). See `NOTICE.md`. | No. Propose changes in an issue. |
 | `hackathon/gate_eval/` | Harness: `runner.py` (scoring and report), `home.py` (simulated home), `identity.py` (optional signed-identity layer), `audit.py`. | Yes |
 | `hackathon/gate_eval/cases.json`, `identity_cases.json` | Labelled cases. | Add cases. Never change a label to match a result. |
 | `hackathon/gate_eval/registry.json` | Synthetic public keys only. | Only via `identity.py` helpers |

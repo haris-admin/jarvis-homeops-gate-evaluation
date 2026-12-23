@@ -1,5 +1,5 @@
-# Source: backend/smart_home/adapters/schema_jsonschema.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; unchanged copy follows.
-"""HD.A2: the SchemaValidator port on the jsonschema library (decision "Slice 2: schema validation behind a port").
+# Source: backend/smart_home/adapters/schema_jsonschema.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; code unchanged, internal planning references removed from comments.
+"""The SchemaValidator port on the jsonschema library.
 
 Returns the names of the fields that do not fit, as dotted paths; never a value, so the answer is safe to show to a
 model and to log.
