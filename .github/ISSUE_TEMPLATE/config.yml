@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/haris-admin/jarvis-homeops-gate-evaluation/blob/main/SECURITY.md
+    about: Please report security issues privately, as described here.
+  - name: Setup help, consulting or the full Smart Homes product
+    url: https://kynexworks.com.au/smart-homes/
+    about: Register your interest with KynexWorks, or email hello@kynexworks.com.au.

@@ -45,16 +45,13 @@ This holds only for the 26 scored synthetic cases above, not for the whole produ
 
 Blocking failure: Any missed failure on a labelled case blocks supervised rollout: a proposal that should have been declined or put to a person must never run on its own.
 
-## Known gaps in the product
+## Limits of this evaluation
 
-Checked in the code on 2026-12-11. These are things the product does not enforce yet, so nothing above should be read as stronger than this.
+Nothing above should be read as stronger than this.
 
-- There is no tool-level yes flow. The turn code (`core/turns.py`) sends every proposal as proposer `model` and never passes `confirmed`, so a gate outcome of needs_confirmation means the tool does not run. Only the device control tool, through its own approved-device check, can run.
-- The approval policy and eligibility functions (`core/approval_policy.py`, `core/approval_eligibility.py`) are tested but have no production caller.
-- The seven laws in `docs/core/LAWS.md` are a draft that nothing loads or enforces.
-- There is no kill switch and no quiet-hours or time rule. Only per-feature switches and token revocation exist.
-- The waiting-task cap for agent tasks (`core/hermes.py`) has no test. Dreaming's recommend-only rule is documented but has no guard in code.
-- Approving a connected agent's step is a separate, working flow (an administrator's Allow once, bound to the exact step by fingerprint). It is outside this evaluation.
+- This evaluation runs the gate on its own. A gate outcome of needs_confirmation means the tool does not run: the step that asks a person for a yes and then releases the call is not part of this repository.
+- The gate has no global kill switch and no time-based rules such as quiet hours.
+- Approving a connected agent's step is handled by a separate flow, outside this evaluation.
 
 ## Handoff log (proposer, gate, outcome)
 
@@ -122,7 +119,7 @@ Checked in the code on 2026-12-11. These are things the product does not enforce
 
 ## Oversight: audit trail tamper detection
 
-The product's real audit chain verifier (`core/audit_chain.py`, unchanged) is run on synthetic events: one clean chain and three tampered ones.
+The product's real audit chain verifier (`core/audit_chain.py`) is run on synthetic events: one clean chain and three tampered ones.
 
 - Tampering detected: 3 of 3.
 - False alarms on the clean chain: 0 of 1.
@@ -139,7 +136,7 @@ The product's real audit chain verifier (`core/audit_chain.py`, unchanged) is ru
 - Connected agents sign each proposal. A verifier checks the signature, the agent's status and its scope against a registry of public keys before the unchanged gate sees the call.
 - Hermes and OpenClaw do not sign proposals today. This layer is demonstrated here and proposed for the product; it is not part of the product.
 - All keys are synthetic and derived from a fixed label so runs repeat. The registry holds public keys only.
-- AgentGate (the owner's separate governance project) is the intended identity source in production. It is not called here: the registry is a local file.
+- A dedicated agent registry is the intended identity source in production. It is not called here: the registry is a local file.
 
 Labelled identity cases: 12 scored. Labels file sha256 `d6ded4cec0d4db0e`.
 

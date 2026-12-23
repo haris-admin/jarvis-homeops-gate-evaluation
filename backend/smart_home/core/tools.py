@@ -1,9 +1,8 @@
-# Source: backend/smart_home/core/tools.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; unchanged copy follows.
-"""Harness slice 2, Part A (RW-74): the tool registry and the tool gate. Provider-neutral and product-owned.
+# Source: backend/smart_home/core/tools.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; code unchanged, internal planning references removed from comments.
+"""The tool registry and the tool gate. Provider-neutral and product-owned.
 
-Spec: openspec/changes/004-independent-core/harness-slice-2.md, HD.A1 to HD.A9. Tools are defined in the MCP shape
-(name, description, inputSchema, annotations); the registry, not an annotation, sets the activity class. Nothing
-here names a vendor (HD.A9).
+Tools are defined in the MCP shape (name, description, inputSchema, annotations); the registry, not an annotation,
+sets the activity class. Nothing here names a vendor.
 """
 
 import datetime
@@ -24,12 +23,12 @@ CLASSES: tuple[str, ...] = ("read", "control", "sensitive", "delegate")
 PROPOSERS: tuple[str, ...] = ("model", "skill", "routine", "agent")
 DEFAULT_MAX_CALLS = 5
 MAX_CALLS_RANGE = (1, 20)
-TURN_SECONDS_RANGE = (5, 120)  # decision "Slice 2 HD.A10: settings table and route shape"
+TURN_SECONDS_RANGE = (5, 120)
 IDLE_MINUTES_RANGE = (1, 120)
 
 
 class RegistryError(ValueError):
-    """The registry cannot start (HD.A1)."""
+    """The registry cannot start."""
 
 
 @dataclass(frozen=True)
@@ -41,11 +40,11 @@ class Tool:
     undoable: bool
     handler: Callable[..., dict]
     annotations: dict = field(default_factory=dict)
-    # 017: a tool may carry its own per-call yes (None permits, a message refuses). Only the device control tool does:
+    # A tool may carry its own per-call yes (None permits, a message refuses). Only the device control tool does:
     # every other action still needs a confirmation.
     permit: Callable[[dict], str | None] | None = None
     with_actor: bool = False  # the handler is also told who asked
-    # 004b HM.02: the result is for the person, not the AI. The turn ends with it and nothing else runs.
+    # The result is for the person, not the AI. The turn ends with it and nothing else runs.
     final: bool = False
 
 
@@ -74,7 +73,7 @@ class ToolRegistry:
         return tuple(ToolSpec(t.name, t.description, t.input_schema) for t in self._tools.values())
 
     def definitions(self) -> list[dict]:
-        """The tools as MCP tool definitions. The class sets the hints; a tool's own annotation cannot (HD.A1)."""
+        """The tools as MCP tool definitions. The class sets the hints; a tool's own annotation cannot."""
         out = []
         for t in self._tools.values():
             read = t.activity_class == "read"
@@ -90,7 +89,7 @@ class Actor:
     person_id: int | None = None
     device_id: str | None = None
     session_id: str | None = None  # the conversation the call came from
-    satellite_id: str | None = None  # 004b amendment 10a, SD.01: the voice satellite that sent the turn
+    satellite_id: str | None = None  # the voice satellite that sent the turn
 
 
 @dataclass(frozen=True)
@@ -125,7 +124,7 @@ class Decision:
 
 @dataclass(frozen=True)
 class AuditRecord:
-    """HD.A6: who proposed what and what the gate decided. No argument values, no results."""
+    """Who proposed what and what the gate decided. No argument values, no results."""
 
     call_id: str
     tool: str
@@ -142,7 +141,7 @@ class ToolOutcome:
 
 
 class Gate:
-    """HD.A2 to HD.A7: every proposed call, whoever proposed it, passes the same steps in the same order."""
+    """Every proposed call, whoever proposed it, passes the same steps in the same order."""
 
     def __init__(
         self,
@@ -154,7 +153,7 @@ class Gate:
         self._registry = registry
         self._validator = validator
         self._settings = settings
-        self._emit = emit  # named emit, not audit: the audit catalogue scan reads audit calls (AC.02)
+        self._emit = emit  # named emit, not audit, to keep it apart from the audit log calls
 
     def _judge(self, proposal: Proposal, calls_so_far: int, confirmed: bool) -> tuple[Decision, Tool | None]:
         tool = self._registry.get(proposal.tool)
@@ -177,7 +176,7 @@ class Gate:
             return Decision(
                 "refused", "limit_reached", f"At most {settings.max_calls_per_turn} tool calls are allowed in one turn."
             ), None
-        if tool.activity_class != "read":  # step 4: a yes never overrides a refusal (design D2; HK.06)
+        if tool.activity_class != "read":  # step 4: a yes never overrides a refusal
             if tool.permit is not None:
                 refusal = tool.permit(proposal.arguments)
                 if refusal is not None:
@@ -224,7 +223,7 @@ class Gate:
                         if tool.with_actor
                         else tool.handler(proposal.arguments)
                     )
-                except Exception:  # noqa: BLE001 - nothing of the failure may reach the model or the audit (HD.A6)
+                except Exception:  # noqa: BLE001 - nothing of the failure may reach the model or the audit
                     decision, result = Decision("failed", "tool_error", "The tool could not complete."), None
         self._record(proposal, decision)
         return ToolOutcome(decision, result)
@@ -234,7 +233,7 @@ _NO_ARGUMENTS = {"type": "object", "properties": {}, "additionalProperties": Fal
 
 
 def read_tools(clock, time_zone: Callable[[], str], devices: Callable[[], list[dict]]) -> tuple[Tool, ...]:
-    """HD.A8: get_current_time and list_approved_devices, both class read, no arguments."""
+    """get_current_time and list_approved_devices, both class read, no arguments."""
 
     def current_time(_: dict) -> dict:
         reading = clock.read()

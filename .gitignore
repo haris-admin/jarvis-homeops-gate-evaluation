@@ -2,3 +2,11 @@ backend/.venv/
 __pycache__/
 .pytest_cache/
 .DS_Store
+.venv/
+*.pyc
+.env
+.env.*
+*.pem
+*.key
+CLAUDE.md
+.claude/

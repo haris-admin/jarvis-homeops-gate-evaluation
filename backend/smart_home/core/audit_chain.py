@@ -1,5 +1,5 @@
-# Source: backend/smart_home/core/audit_chain.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; unchanged copy follows.
-"""012a slice 6 (AH.02, AH.03): the audit hash chain.
+# Source: backend/smart_home/core/audit_chain.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; code unchanged, internal planning references removed from comments.
+"""The audit hash chain.
 
 Each event's hash is SHA-256 over the previous event's hash and the event's content as canonical JSON. The
 encoding never changes (a test vector pins it). Gaps older than the latest purge are expected; anything else that
@@ -44,7 +44,7 @@ def event_hash(prev_hash: str, values: dict) -> str:
 
 
 def verify(rows, purged_before: float) -> tuple[bool, int, dict | None]:
-    """AH.03: rows oldest first. Returns (ok, events checked, first problem as {id, kind} or None)."""
+    """Rows oldest first. Returns (ok, events checked, first problem as {id, kind} or None)."""
     previous, checked = None, 0
     for row in rows:
         if row.hash is None:

@@ -1,5 +1,5 @@
 {
- "note": "Public keys only, synthetic. Shape follows an AgentGate-style registry (installation identity, status, scopes); AgentGate is not called.",
+ "note": "Public keys only, synthetic. Shape follows an agent registry (installation identity, status, scopes); no external registry is called.",
  "agents": [
   {
    "installation_id": "helper@lounge-hub",

@@ -1,5 +1,5 @@
-# Source: backend/smart_home/core/open_responses.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; unchanged copy follows.
-"""Open Responses items as the conversation port's own format (release 0.32.0, R32.C1 to R32.C4).
+# Source: backend/smart_home/core/open_responses.py; commit 2e38c7a018343dedebbc892b6a4d053f2f94b096; code unchanged, internal planning references removed from comments.
+"""Open Responses items as the conversation port's own format.
 
 Specification version 2026-04-24 (openresponses.org); decisions "Standards decisions for the store and the harness"
 question 1 and "Closeout decisions" question 6. A conversation is a list of items:
@@ -8,7 +8,7 @@ question 1 and "Closeout decisions" question 6. A conversation is a list of item
 - `function_call`: `call_id`, `name`, `arguments` as a JSON string;
 - `function_call_output`: `call_id`, `output`;
 - provider-specific items carry a prefixed type. The sealed adapter note, which only the adapter that wrote it
-  reads (decision "Provider reasoning data on the conversation port"), is `smart_homes:adapter_note`. Items of
+  reads, is `smart_homes:adapter_note`. Items of
   other vendors (for example `openai:web_search_call`) are kept as received and skipped when an adapter reads.
 
 The adapters read items through `read`, which gives the small views below (one per speaker turn); they are not
@@ -54,7 +54,7 @@ def adapter_note(adapter, data) -> dict:
 
 
 def reply_items(text, calls, note) -> tuple:
-    """R32.C3: an adapter's reply as items: the assistant message (if any), each call, then the note (if any)."""
+    """An adapter's reply as items: the assistant message (if any), each call, then the note (if any)."""
     items = [assistant_message(text)] if text else []
     items += [function_call(call_id, name, arguments) for call_id, name, arguments in calls]
     if note is not None:
@@ -100,7 +100,7 @@ def _check(item) -> None:
 
 
 def validate(items) -> None:
-    """R32.C1: every item must be valid before any call is made; the message says which one (counted from 1)."""
+    """Every item must be valid before any call is made; the message says which one (counted from 1)."""
     for number, item in enumerate(items, start=1):
         try:
             _check(item)

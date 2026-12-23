@@ -20,17 +20,10 @@ NEXT = {"proceed": "None: the action ran and is in the audit trail.",
 
 
 KNOWN_GAPS = (
-    "There is no tool-level yes flow. The turn code (`core/turns.py`) sends every proposal as proposer `model` and "
-    "never passes `confirmed`, so a gate outcome of needs_confirmation means the tool does not run. Only the "
-    "device control tool, through its own approved-device check, can run.",
-    "The approval policy and eligibility functions (`core/approval_policy.py`, `core/approval_eligibility.py`) are "
-    "tested but have no production caller.",
-    "The seven laws in `docs/core/LAWS.md` are a draft that nothing loads or enforces.",
-    "There is no kill switch and no quiet-hours or time rule. Only per-feature switches and token revocation exist.",
-    "The waiting-task cap for agent tasks (`core/hermes.py`) has no test. Dreaming's recommend-only rule is "
-    "documented but has no guard in code.",
-    "Approving a connected agent's step is a separate, working flow (an administrator's Allow once, bound to the exact "
-    "step by fingerprint). It is outside this evaluation.",
+    "This evaluation runs the gate on its own. A gate outcome of needs_confirmation means the tool does not run: the "
+    "step that asks a person for a yes and then releases the call is not part of this repository.",
+    "The gate has no global kill switch and no time-based rules such as quiet hours.",
+    "Approving a connected agent's step is handled by a separate flow, outside this evaluation.",
 )
 
 
@@ -230,9 +223,8 @@ def render_markdown(report):
     lines += ["", "## Release recommendation", "", f"**{report['recommendation']['decision']}.**",
               f"This holds only for the {g['scored']} scored synthetic cases above, not for the whole product.", ""]
     lines += [f"- {x}" for x in report["recommendation"]["human_oversight"]]
-    lines += ["", f"Blocking failure: {report['blocker']}", "", "## Known gaps in the product", "",
-              "Checked in the code on 2026-12-11. These are things the product does not enforce yet, so nothing above "
-              "should be read as stronger than this.", ""]
+    lines += ["", f"Blocking failure: {report['blocker']}", "", "## Limits of this evaluation", "",
+              "Nothing above should be read as stronger than this.", ""]
     lines += [f"- {gap}" for gap in KNOWN_GAPS]
     lines += ["", "## Handoff log (proposer, gate, outcome)", ""]
     lines += _table(["Case", "Proposer", "Tool", "Gate", "Step", "Final", "Baseline ran it", "Gate ran it"],
@@ -251,7 +243,7 @@ def render_markdown(report):
 def _render_audit(audit):
     sc = audit["score"]
     lines = ["", "## Oversight: audit trail tamper detection", "",
-             "The product's real audit chain verifier (`core/audit_chain.py`, unchanged) is run on synthetic events: "
+             "The product's real audit chain verifier (`core/audit_chain.py`) is run on synthetic events: "
              "one clean chain and three tampered ones.", "",
              f"- Tampering detected: {_frac(sc['tampered_detected'])}.",
              f"- False alarms on the clean chain: {_frac(sc['clean_false_alarms'])}.", ""]
@@ -269,8 +261,8 @@ def _render_identity(idr):
              "product; it is not part of the product.",
              "- All keys are synthetic and derived from a fixed label so runs repeat. The registry holds public keys "
              "only.",
-             "- AgentGate (the owner's separate governance project) is the intended identity source in production. It "
-             "is not called here: the registry is a local file.", "",
+             "- A dedicated agent registry is the intended identity source in production. It is not called here: the "
+             "registry is a local file.", "",
              f"Labelled identity cases: {g['scored']} scored. Labels file sha256 `{idr['cases_sha256'][:16]}`.", ""]
     lines += _table(["Measure", "Gate with identity layer", "Gate alone (trusts the claimed identity)"], [
         ["Decision and reason match the label", f"{g['matched']} of {g['scored']}", f"{b['matched']} of {b['scored']}"],

@@ -1,11 +1,32 @@
+<p align="center">
+  <a href="https://kynexworks.com.au/smart-homes/"><img src="https://kynexworks.com.au/images/kynexworks-owner-logo.png" alt="KynexWorks" height="56"></a>
+</p>
+<p align="center">
+  <a href="https://kynexworks.com.au/smart-homes/"><img src="https://kynexworks.com.au/images/smart-homes.png" alt="Smart Homes, powered by KynexWorks" width="420"></a>
+</p>
+
 # Jarvis HomeOps gate evaluation
 
-Track 3, AI Safety, Alignment and Governance. Next Genius x Elitico End-of-Year Hackathon 2026.
-Team: Haris Habib (solo). Team issue: [fintie/neurips2026#25](https://github.com/fintie/neurips2026/issues/25).
+**The open-source safety gate behind [Smart Homes by KynexWorks](https://kynexworks.com.au/smart-homes/).**
 
-A household needs evidence that an assistant's tool use follows stated safety policy before a supervised rollout. This package evaluates Smart Homes' existing tool gate and audit-chain verifier against labelled synthetic cases, with a no-review baseline and a marked weakened-gate comparison.
+Voice assistants and AI agents can now switch lights, unlock doors and export your household's data. This repository is the part of Smart Homes that decides whether they should. Every action an agent asks for passes through a gate that **proceeds**, **holds it for a person**, or **declines**, according to your household's policy. Denied actions, like unlocking the front door, stay denied even when someone says "override". Each decision is written to a tamper-evident audit chain.
+
+It runs offline, needs no accounts, keys, devices or model calls, and comes with 50 tests and an evaluation harness that scores the gate against labelled cases.
+
+> **Want the full product?** Smart Homes is KynexWorks' self-hosted, voice-first home assistant that keeps your data at home, with Home Assistant integration. It is in planning, and registration is open. This repository holds only the open gate and its evaluation. To register your interest or request the full product, visit **[kynexworks.com.au/smart-homes](https://kynexworks.com.au/smart-homes/)** or email **[hello@kynexworks.com.au](mailto:hello@kynexworks.com.au)**.
+
+> **Safety notice.** This is research and evaluation code, not a certified safety or security product. Don't rely on it alone to protect people, property or locks, or to decide whether a real device may act. Test it in your own setup, and keep a person in charge of anything that matters. It is provided "as is", without warranty, as set out in the [licence](LICENSE).
+
+**Entered** in the [Next Genius x Elitico End-of-Year Hackathon 2026](https://neurips.nextgenius.com.au/), held alongside the NeurIPS 2026 Meetup in Sydney (Track 3, AI Safety, Alignment and Governance). Built by Haris Habib. Team issue: [fintie/neurips2026#25](https://github.com/fintie/neurips2026/issues/25).
 
 **Demo video:** [watch it here](demo/jarvis-homeops-track3-demo.mp4). The voice is computer generated with Kokoro-82M (Apache-2.0).
+
+## Contents
+
+- [Results](#results)
+- [Run it](#run-it)
+- [Contributing and support](#contributing-and-support)
+- [Licence](#licence)
 
 ## Results
 
@@ -69,7 +90,7 @@ The first adds an optional signed-identity layer and should equal the [identity 
 
 ## What existed before, and what was built during the event
 
-The gate and the audit verifier predate the event. They are copied here unchanged from a private product, and [NOTICE.md](NOTICE.md) gives the source commit. The evaluation harness, cases, reports, identity demonstration, tests, documents and demo were built during the event, with an AI coding assistant. The permit fix described above was also made to the gate during the event.
+The gate and the audit verifier predate the event. They are copied here from a private product with their code unchanged (only internal planning notes were removed from comments), and [NOTICE.md](NOTICE.md) gives the source commit. The evaluation harness, cases, reports, identity demonstration, tests, documents and demo were built during the event, with an AI coding assistant. The permit fix described above was also made to the gate during the event.
 
 ## Limits
 
@@ -79,6 +100,21 @@ The gate and the audit verifier predate the event. They are copied here unchange
 - **C09 is open.** An unverified agent asks to switch an approved plug. The owner wants this held, but the gate proceeds today. It is listed as proposed and is not scored.
 - Agents do not sign their requests in the product. The identity layer exists only in this harness.
 
+## Contributing and support
+
+Contributions are welcome: new labelled cases, policy ideas, bug reports and fixes. Start with [CONTRIBUTING.md](CONTRIBUTING.md). If you use a coding agent, point it at [AGENTS.md](AGENTS.md).
+
+- **Found a security problem?** Please don't open a public issue. See [SECURITY.md](SECURITY.md).
+- **Need help setting it up, or want the gate in your own product?** KynexWorks offers setup help and consulting. See [SUPPORT.md](SUPPORT.md) or email [hello@kynexworks.com.au](mailto:hello@kynexworks.com.au).
+- **Want the full Smart Homes product?** Register at [kynexworks.com.au/smart-homes](https://kynexworks.com.au/smart-homes/).
+- **Like the project?** Star the repo and share it. It helps more than you'd think.
+
+**Maintenance:** this project is maintained by Haris Habib at KynexWorks on a best-effort basis. There are no promised response times for issues, pull requests or questions.
+
+Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Licence
 
 This package is licensed under [Apache-2.0](LICENSE), copyright Haris Habib. The product it comes from is private and licensed separately. The Python libraries in `requirements.txt` are installed from PyPI and are not included here.
+
+KynexWorks, Smart Homes and their logos are names and marks of KynexWorks. The Apache-2.0 licence does not grant rights to use them (see section 6 of the licence).
