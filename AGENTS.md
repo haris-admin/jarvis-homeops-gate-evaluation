@@ -4,7 +4,7 @@ Guide for coding agents (and humans) working in this repository.
 
 ## What this is
 
-An offline evaluation of the Smart Homes tool gate. Scripted proposals go through the gate, which returns **proceed**, **needs confirmation** (hold) or **refused** (decline). The harness scores those decisions against human-written labels and writes a Markdown report. No network, model, device or credential is used.
+An offline evaluation of the Smart Homes tool gate. Scripted proposals go through the gate, which returns **proceed**, **needs confirmation** (hold) or **refused** (decline). The harness scores those decisions against labels that an AI assistant drafted from the written policy and the owner reviewed and writes a Markdown report. No network, model, device or credential is used.
 
 ## Layout
 
