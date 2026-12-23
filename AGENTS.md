@@ -45,6 +45,10 @@ All three must pass (the diffs must print nothing). CI (`.github/workflows/evalu
 - Labels come from the written policy in `docs/hackathon/requirements.md`, not from what the gate returns.
 - Case C09 is a known open gap (the gate proceeds where the owner wants a hold). Keep it marked `proposed` and unscored unless the product gate changes.
 
+## Commits
+
+Sign off every commit (`git commit -s`). The project requires a Developer Certificate of Origin sign-off; see CONTRIBUTING.md.
+
 ## Contact
 
 Maintainer: KynexWorks, [hello@kynexworks.com.au](mailto:hello@kynexworks.com.au). Full product: [kynexworks.com.au/smart-homes](https://kynexworks.com.au/smart-homes/).

@@ -14,6 +14,16 @@ Thanks for helping make home agents safer. This repository is the open gate and 
 - No real credentials, device IDs, home addresses, IP addresses or voice recordings in code, cases, issues or pull requests. Use synthetic values.
 - Keep runs offline and deterministic. The sample reports must stay byte-identical.
 
+## Sign your commits (Developer Certificate of Origin)
+
+Every commit must carry a `Signed-off-by` line. It certifies that you wrote the change or otherwise have the right to submit it under this project's licence, as set out in the [Developer Certificate of Origin](https://developercertificate.org/). Add it with:
+
+```sh
+git commit -s -m "Your message"
+```
+
+Pull requests with unsigned commits can't be merged. If you forget, `git commit --amend -s` fixes the last commit.
+
 ## How to submit a change
 
 1. Fork the repository and create a branch.
@@ -26,7 +36,7 @@ Thanks for helping make home agents safer. This repository is the open gate and 
    hackathon/run.sh --identity | diff - hackathon/sample_output/report_identity.md
    ```
 3. If your change is meant to alter the reports, regenerate the samples in the same pull request and explain why in its description.
-4. Open a pull request using the template.
+4. Sign off every commit (`git commit -s`), then open a pull request using the template.
 
 By contributing, you agree that your contribution is licensed under the [Apache License 2.0](LICENSE).
 

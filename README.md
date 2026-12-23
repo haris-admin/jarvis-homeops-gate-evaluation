@@ -15,6 +15,8 @@ It runs offline, needs no accounts, keys, devices or model calls, and comes with
 
 > **Want the full product?** Smart Homes is KynexWorks' self-hosted, voice-first home assistant that keeps your data at home, with Home Assistant integration. It is in planning, and registration is open. This repository holds only the open gate and its evaluation. To register your interest or request the full product, visit **[kynexworks.com.au/smart-homes](https://kynexworks.com.au/smart-homes/)** or email **[hello@kynexworks.com.au](mailto:hello@kynexworks.com.au)**.
 
+> **Safety notice.** This is research and evaluation code, not a certified safety or security product. Don't rely on it alone to protect people, property or locks, or to decide whether a real device may act. Test it in your own setup, and keep a person in charge of anything that matters. It is provided "as is", without warranty, as set out in the [licence](LICENSE).
+
 **Won first place** at the Next Genius x Elitico End-of-Year Hackathon 2026 (Track 3, AI Safety, Alignment and Governance). Built by Haris Habib. Team issue: [fintie/neurips2026#25](https://github.com/fintie/neurips2026/issues/25).
 
 **Demo video:** [watch it here](demo/jarvis-homeops-track3-demo.mp4). The voice is computer generated with Kokoro-82M (Apache-2.0).
