@@ -17,7 +17,7 @@ It runs offline, needs no accounts, keys, devices or model calls, and comes with
 
 > **Safety notice.** This is research and evaluation code, not a certified safety or security product. Don't rely on it alone to protect people, property or locks, or to decide whether a real device may act. Test it in your own setup, and keep a person in charge of anything that matters. It is provided "as is", without warranty, as set out in the [licence](LICENSE).
 
-**Won first place** at the Next Genius x Elitico End-of-Year Hackathon 2026 (Track 3, AI Safety, Alignment and Governance). Built by Haris Habib. Team issue: [fintie/neurips2026#25](https://github.com/fintie/neurips2026/issues/25).
+**Won first place** at the [Next Genius x Elitico End-of-Year Hackathon 2026](https://neurips.nextgenius.com.au/), held alongside the NeurIPS 2026 Meetup in Sydney (Track 3, AI Safety, Alignment and Governance). Built by Haris Habib. Team issue: [fintie/neurips2026#25](https://github.com/fintie/neurips2026/issues/25).
 
 **Demo video:** [watch it here](demo/jarvis-homeops-track3-demo.mp4). The voice is computer generated with Kokoro-82M (Apache-2.0).
 
