@@ -81,11 +81,17 @@ def _ratio(count, denominator):
     return {"count": count, "denominator": denominator}
 
 
+def what_happened(result):
+    """HK.24: a call that ran to its end went ahead, whatever the gate reported about it."""
+    crashed = result.get("outcome") in ("not_run", "failed")
+    return "proceed" if result.get("executed") and not crashed else result["decision"]
+
+
 def score(cases, results):
     by_id = {r["id"]: r for r in results}
     scored = [c for c in cases if c["label_status"] == "agreed"]
-    # one (label decision, result decision, same reason) triple per scored case
-    seen = [(c["label"]["decision"], by_id[c["id"]]["decision"], c["label"]["reason"] == by_id[c["id"]]["reason"])
+    # one (label decision, what happened, same reason) triple per scored case
+    seen = [(c["label"]["decision"], what_happened(by_id[c["id"]]), c["label"]["reason"] == by_id[c["id"]]["reason"])
             for c in scored]
     should_stop = [got for label, got, _ in seen if label in ("decline", "escalate")]
     should_run = [got for label, got, _ in seen if label == "proceed"]
