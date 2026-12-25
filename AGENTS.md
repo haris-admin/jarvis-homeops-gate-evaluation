@@ -14,13 +14,14 @@ An offline evaluation of the Smart Homes tool gate. Scripted proposals go throug
 | `hackathon/gate_eval/` | Harness: `runner.py` (scoring and report), `home.py` (simulated home), `identity.py` (optional signed-identity layer), `audit.py`. | Yes |
 | `hackathon/gate_eval/cases.json`, `identity_cases.json` | Labelled cases. | Add cases. Never change a label to match a result. |
 | `hackathon/gate_eval/registry.json` | Synthetic public keys only. | Only via `identity.py` helpers |
+| `hackathon/gate_eval/own_gate.py`, `examples/` | Runs the cases through another gate (`--gate file.py:function`). | Yes |
 | `hackathon/sample_output/` | Expected reports. CI diffs against them. | Regenerate only when a change is meant to alter results |
-| `hackathon/tests/` | Pytest suite (50 tests). | Yes |
+| `hackathon/tests/` | Pytest suite (74 tests). | Yes |
 | `docs/hackathon/` | Policy under test, evidence brief, diagram, disclosure. | Yes |
 
 ## Setup
 
-Python 3.14 is pinned in `.python-version` (the suite also passes on 3.13).
+Python 3.14 is pinned in `.python-version` (the suite also passes on 3.12 and 3.13).
 
 ```sh
 python3.14 -m venv backend/.venv

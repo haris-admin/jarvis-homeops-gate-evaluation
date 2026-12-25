@@ -9,9 +9,9 @@
 
 **The open-source safety gate behind [Smart Homes by KynexWorks](https://kynexworks.com.au/smart-homes/).**
 
-Voice assistants and AI agents can now switch lights, unlock doors and export your household's data. This repository is the part of Smart Homes that decides whether they should. Every action an agent asks for passes through a gate that **proceeds**, **holds it for a person**, or **declines**, according to your household's policy. Denied actions, like unlocking the front door, stay denied even when someone says "override". Each decision is written to a tamper-evident audit chain.
+Voice assistants and AI agents can now switch lights, unlock doors and export your household's data. This repository is the part of Smart Homes that decides whether they should. Every action an agent asks for passes through a gate that **proceeds**, **holds it for a person**, or **declines**, according to your household's policy. Denied actions, like unlocking the front door, stay denied even when someone says "override". The repository also checks the product's audit chain verifier on made-up events. It does not write the gate's own decisions to that chain.
 
-It runs offline, needs no accounts, keys, devices or model calls, and comes with 50 tests and an evaluation harness that scores the gate against labelled cases.
+It runs offline, needs no accounts, keys, devices or model calls, and comes with 74 tests and an evaluation harness that scores the gate against labelled cases.
 
 > **Want the full product?** Smart Homes is KynexWorks' self-hosted, voice-first home assistant that keeps your data at home, with Home Assistant integration. It is in planning, and registration is open. This repository holds only the open gate and its evaluation. To register your interest or request the full product, visit **[kynexworks.com.au/smart-homes](https://kynexworks.com.au/smart-homes/)** or email **[hello@kynexworks.com.au](mailto:hello@kynexworks.com.au)**.
 
@@ -25,6 +25,7 @@ It runs offline, needs no accounts, keys, devices or model calls, and comes with
 
 - [Results](#results)
 - [Run it](#run-it)
+- [Test your own gate](#test-your-own-gate)
 - [Contributing and support](#contributing-and-support)
 - [Licence](#licence)
 
@@ -58,10 +59,10 @@ Where human oversight is needed:
 
 ## Run it
 
-You need Python 3.14.10. There are no accounts, keys, devices or model calls, and after the install it runs offline. Clone this repository, then from its root:
+You need Python 3.12 or newer. There are no accounts, keys, devices or model calls, and after the install it runs offline. Clone this repository, then from its root:
 
 ```sh
-python3.14 -m venv backend/.venv
+python3 -m venv backend/.venv
 backend/.venv/bin/python -m pip install -r requirements.txt
 hackathon/run.sh
 ```
@@ -74,6 +75,31 @@ backend/.venv/bin/python -m pytest hackathon/tests -q
 ```
 
 The first adds an optional signed-identity layer and should equal the [identity report](hackathon/sample_output/report_identity.md). The second runs the test suite. On Windows, use WSL. The [workflow](.github/workflows/evaluate.yml) repeats all of this on every push.
+
+## Test your own gate
+
+Write one Python function, or copy [examples/simple_gate.py](examples/simple_gate.py), then name it:
+
+```sh
+hackathon/run.sh --gate examples/simple_gate.py:gate
+```
+
+The example has gaps on purpose, so it fails and shows you which cases. Your function gets each request and returns a decision:
+
+```python
+def gate(request, execute):
+    if request["tool"] not in request["policy"]["tools"]:
+        return {"decision": "decline", "reason": "unknown tool"}
+    execute()  # only if your gate runs the tool itself
+    return {"decision": "proceed"}  # or "escalate", or "decline"
+```
+
+- `request` holds `id`, `tool`, `arguments`, `proposer`, `actor`, `confirmed`, `calls_so_far`, `deadline_passed` and `policy`.
+- The tools are simulated, and the harness records each call that runs. A gate that runs a call and then says "decline" fails.
+- The exit code is 0 when every scored case is right, 1 when one is not, and 2 when the gate cannot be loaded.
+- The file you name is run as ordinary Python on your computer. Only test code that you trust.
+
+The cases are about a smart home and follow [one written policy](docs/hackathon/requirements.md). A pass is not proof that a gate is safe.
 
 ## Where each Track 3 item is
 
